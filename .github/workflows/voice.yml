@@ -1,0 +1,20 @@
+name: voice
+on:
+  push:
+    paths: [lines.txt, voice.py, .github/workflows/voice.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          pip install -q edge-tts
+          python3 voice.py | tee timing.txt
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create voice-$GITHUB_RUN_NUMBER voice.mp3 timing.txt --repo $GITHUB_REPOSITORY --title "Voice $GITHUB_RUN_NUMBER"
