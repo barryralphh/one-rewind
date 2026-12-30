@@ -146,8 +146,8 @@ function s_bounce(t){look('late',V(XS+9,0,4));const τ=curve(t,[[68.5,4],[70.5,5
 function s_warning(t){look('late',V(XS+10,0,0));const τ=curve(t,[[72,6.2],[74,7.2],[76,7.6]]);story(τ);
  if(t>=73.3){F(jay,{eyes:'wide',brow:'worried',mouth:'open',open:1});jay.armR.rotation.set(-2,0,.5);}
  if(t<73.3)C(V(XS-3,9,20),V(XS+14,1.5,-8),50);else if(t<74){nia.g.visible=false;close(jay,6.5,-.35,40);}
- else if(t<74.7){const h=head(jay);F(jay,{eyes:'wide',brow:'worried',mouth:'o'});const a=jay.g.rotation.y+jay.head.rotation.y+jay.hips.rotation.y;C(h.clone().add(V(Math.sin(a)*3.4,.1,Math.cos(a)*3.4)),h,28);}
- else if(t<75.3){const bx=Math.min(jayX(τ),9);rideB.roll(t*9);nia.g.visible=false;C(V(XS+bx+3.5,Y(bx)+1.6,KZ+5),V(XS+bx+1.5,Y(bx)+1,KZ),34);}
+ else if(t<74.7){const h=head(jay);F(jay,{eyes:'wide',brow:'worried',mouth:'o'});const a=jay.g.rotation.y+jay.head.rotation.y+jay.hips.rotation.y;C(h.clone().add(V(Math.sin(a)*7,.2,Math.cos(a)*7)),h.clone().add(V(0,-.3,0)),32);}
+ else if(t<75.3){const bx=Math.min(jayX(τ),9);rideB.roll(t*9);nia.g.visible=false;C(V(XS+bx+6,Y(bx)+3.2,KZ+12),V(XS+bx+1,Y(bx)+1.8,KZ),38);}
  else C(V(XS+ballX(τ)+3,YC+1.2,13),V(XS+ballX(τ),YC+.9,6),40);}
 function s_used(t){look('drama',V(XS+10,0,2));const τ=curve(t,[[76,7.6],[86.5,8.2],[88.5,8.6],[91,9.7],[95,10.6]]);story(τ,false);
  watchFace(jay.watch,t<79?'ready':'used',t<79?0:1);
