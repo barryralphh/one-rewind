@@ -1,0 +1,31 @@
+name: preview
+on:
+  push: {paths: ['src/**', 'render.mjs', '.github/workflows/preview.yml']}
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  stills:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm install --no-audit --no-fund
+      - run: node render.mjs --stills 1,4,5.4,7.3,8.9,9.6,11.1,13.1,15.5,18,20,21,22.5,23.5,25,26.2,27.6,29.6,31,32,33.2,34.9,36,38.5,43,49,51.5,57.2,60,64,67,69.5,71,72.8,73.8,74.4,75,75.7,79,82,84.1,87.2,88,89.8,93,96.5,98,100,101.5,104,106.5,109.6,112,115,116.8,118.5,121,123.5,126,130,132,134
+      - run: |
+          pip install -q pillow
+          python3 - <<'PY'
+          from PIL import Image,ImageDraw
+          import glob
+          f=sorted(glob.glob('out/still_*.jpg'))
+          for n in range(0,len(f),16):
+              s=Image.new('RGB',(270*8,480*2))
+              for i,p in enumerate(f[n:n+16]):
+                  x,y=(i%8)*270,(i//8)*480
+                  s.paste(Image.open(p).resize((270,480)),(x,y))
+                  ImageDraw.Draw(s).text((x+6,y+6),str(int(p[-8:-4])/10),fill='red')
+              s.save(f'out/sheet{n//16}.jpg',quality=85)
+          PY
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: gh release create "preview-$GITHUB_RUN_NUMBER" out/sheet*.jpg --repo "$GITHUB_REPOSITORY" --title "Preview $GITHUB_RUN_NUMBER" --prerelease
