@@ -37,8 +37,8 @@ export function watchFace(w,mode,p){const {g,t}=w,key=mode+Math.round(p*100);if(
  if(mode==='used'){g.font='800 40px M';g.fillText('REWIND',128,106);g.font='800 54px M';g.fillText('USED',128,158);}else{g.font='800 96px M';g.fillText(String(Math.ceil(p*10)),128,122);g.font='800 26px M';g.fillText('SEC',128,184);}
  t.needsUpdate=true;}
 export function person(scene,o){const g=grp(scene),hips=grp(g,0,2,0),body=grp(hips,0,-2,0),c={g,hips,body,name:o.name,scale:o.scale||1};g.scale.setScalar(c.scale);
- for(const s of[-1,1]){const leg=grp(body,s*.5,2,0);box(.98,1.75,.98,o.pants,leg,0,-.87,0,.1);box(1,.38,1.16,o.shoes??0x222228,leg,0,-1.82,.08,.1);c[s<0?'legR':'legL']=leg;
-  const arm=grp(body,s*1.52,3.8,0);box(.96,1.55,.98,o.top,arm,0,-.58,0,.12);box(.92,.55,.92,o.skin,arm,0,-1.62,0,.12);box(1.02,.14,1.04,o.trim??o.top,arm,0,-1.33,0,.03);c[s<0?'armR':'armL']=arm;}
+ for(const s of[-1,1]){const leg=grp(body,s*.5,2,0);box(.98,1.06,.98,o.pants,leg,0,-.45,0,.3);const knee=grp(leg,0,-.9,0);box(.94,1,.94,o.pants,knee,0,-.4,0,.3);box(1,.38,1.16,o.shoes??0x222228,knee,0,-.92,.08,.16);c[s<0?'legR':'legL']=leg;c[s<0?'kneeR':'kneeL']=knee;
+  const arm=grp(body,s*1.52,3.8,0);box(.96,1.1,.98,o.top,arm,0,-.32,0,.34);const el=grp(arm,0,-.75,0);box(.9,.75,.92,o.top,el,0,-.26,0,.3);box(.86,.55,.86,o.skin,el,0,-.87,0,.24);box(.96,.14,.98,o.trim??o.top,el,0,-.58,0,.06);c[s<0?'armR':'armL']=arm;c[s<0?'elR':'elL']=el;}
  box(2,2,1.05,o.top,body,0,3,0,.14);if(o.hood){box(1.5,.55,.5,o.top,body,0,3.9,-.62,.22);for(const s of[-1,1])box(.07,.7,.05,0xffffff,body,s*.25,3.55,.55);box(1.3,.5,.08,o.trim,body,0,2.45,.53);}
  if(o.zip){box(.55,1.9,.05,0xf2f2f2,body,0,3,.53);}
  const head=c.head=grp(body,0,4.66,0);const R=.74;mesh(new RoundedBoxGeometry(1.48,1.36,1.4,4,.46),o.skin,head,0,0,0);
@@ -47,15 +47,17 @@ export function person(scene,o){const g=grp(scene),hips=grp(g,0,2,0),body=grp(hi
  c.face=e=>{const k=JSON.stringify(e);if(k===last)return;last=k;drawFace(f.g,e);f.t.needsUpdate=true};c.face({});
  const h=o.hair;box(1.6,.5,1.55,h,head,0,.66,-.03,.24);box(1.58,1.05,.45,h,head,0,.2,-.62,.2);for(const s of[-1,1])box(.2,.8,1,h,head,s*.73,.3,-.2,.09);
  if(o.style==='messy'){for(let i=0;i<9;i++){const a=i*2.4;const b=box(.5,.4,.55,h,head,Math.sin(a)*.5,.9+(i%3)*.07,Math.cos(a)*.4-.05,.13);b.rotation.set(Math.sin(i)*.45,a,Math.cos(i*2)*.45);}box(.8,.25,.3,h,head,.2,.63,.66,.1).rotation.z=-.22;}
+ if(o.style==='messy'||o.style==='short')for(let i=0;i<26;i++){const a=i*2.4,r=.2+(i%5)*.14,x=Math.sin(a)*r,z=Math.cos(a)*r-.15;const k=cyl(0,.19,.62,h,head,x,.95-r*.25,z,7);k.rotation.set(z*.9+(z>.2?.5:0),0,-x*1.1);}
  if(o.style==='pony'){box(.9,.22,.2,h,head,-.2,.6,.68,.1);ball(.3,o.top,head,0,.55,-.8).scale.set(1,1,.6);const tail=c.tail=grp(head,0,.5,-.95);box(.52,1.5,.45,h,tail,0,-.65,-.12,.22).rotation.x=.18;}
  if(o.style==='bun')ball(.45,h,head,0,1.05,-.25);
  if(o.style==='short'){box(1.45,.28,.3,h,head,0,.62,.62,.12);}
- if(o.watch){const w=grp(c.armL,0,-1.3,0);box(1.06,.3,1.08,0x1b1d28,w,0,0,0,.05);box(1.09,.07,1.11,M(o.watch,1.6),w,0,.19,0,.02);
+ if(o.watch){const w=grp(c.elL,0,-.55,0);box(1.06,.3,1.08,0x1b1d28,w,0,0,0,.05);box(1.09,.07,1.11,M(o.watch,1.6),w,0,.19,0,.02);
   const s=canvasTex(256,256);s.color='#'+new THREE.Color(o.watch).getHexString();const face=new THREE.Mesh(new THREE.CircleGeometry(.4,32),new THREE.MeshBasicMaterial({map:s.t,toneMapped:false}));face.position.set(0,0,.6);w.add(face);
   cyl(.45,.45,.1,M(o.watch,1.2),w,0,0,.54).rotation.x=Math.PI/2;c.watch={...s,obj:face,group:w};watchFace(c.watch,'ready',1);}
  return c;}
 export function reset(c){c.g.visible=true;c.g.rotation.set(0,0,0);c.g.scale.setScalar(c.scale);c.hips.rotation.set(0,0,0);c.hips.position.set(0,2,0);c.head.rotation.set(0,0,0);
  for(const l of[c.legL,c.legR])l.rotation.set(0,0,0);c.armL.rotation.set(0,0,.06);c.armR.rotation.set(0,0,-.06);if(c.tail)c.tail.rotation.set(0,0,0);}
+export function flex(c){for(const s of['L','R']){c['knee'+s].rotation.x=Math.min(1.5,Math.abs(c['leg'+s].rotation.x)*.9);c['el'+s].rotation.x=-Math.min(.4,.14+Math.abs(c['arm'+s].rotation.x)*.14);}}
 export const at=(c,x,y,z,ry=0)=>{c.g.visible=true;c.g.position.set(x,y,z);c.g.rotation.y=ry;return c;};
 export function walk(c,ph,amp=.6){const s=Math.sin(ph);c.legL.rotation.x=s*amp;c.legR.rotation.x=-s*amp;c.armL.rotation.x=-s*amp*.9;c.armR.rotation.x=s*amp*.9;c.hips.position.y=2+Math.abs(s)*.12*amp;if(c.tail)c.tail.rotation.x=.25+Math.abs(s)*.4*amp;}
 export const sit=c=>{c.legL.rotation.x=c.legR.rotation.x=-1.5;};

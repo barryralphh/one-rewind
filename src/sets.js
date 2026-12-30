@@ -32,7 +32,7 @@ export function dog(p){const g=grp(p);box(1.7,.9,.8,0xc98a45,g,0,1,0,.25);const 
  const tail=grp(g,-.85,1.3,0);box(.18,.75,.18,0x7a4b24,tail,0,.3,0,.07);tail.rotation.z=.6;return {g,tail};}
 export function cup(p){const g=grp(p);cyl(.3,.24,.75,0xffffff,g,0,0,0);cyl(.31,.29,.28,0x8a4b25,g,0,0,0);cyl(.33,.33,.1,0x2a2d35,g,0,.42,0);return g;}
 
-function ground(p,w,d,c,x=0,y=-.5,z=0){const m=box(w,1,d,c,p,x,y,z,0);m.castShadow=false;return m;}
+function ground(p,w,d,c,x=0,y=-.5,z=0){const m=box(w,1,d,c,p,x,y,z,0);m.castShadow=false;const tx=canvasTex(128,128,g=>{g.fillStyle='#fff';g.fillRect(0,0,128,128);for(let i=0;i<900;i++){const v=170+(i*53)%80;g.fillStyle=`rgb(${v},${v},${v})`;g.fillRect((i*37)%128,(i*91+i*i*7)%128,2,3)}}).t;tx.wrapS=tx.wrapT=1000;tx.repeat.set(w/4,d/4);m.material=m.material.clone();m.material.map=tx;return m;}
 export function town(scene){const s=grp(scene);ground(s,220,160,0x55b947,0,-.55,0);ground(s,220,12,0x3c3f49,0,-.45,0);
  for(let x=-60;x<=60;x+=6)box(2.8,.04,.35,0xffd23f,s,x,.08,0,0);
  for(const z of[-8.5,8.5]){ground(s,220,5,0xe6e1d6,0,-.35,z);for(let x=-60;x<60;x+=3)box(.06,.02,5,0xbdb8ae,s,x,.16,z,0);}

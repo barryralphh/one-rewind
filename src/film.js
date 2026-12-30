@@ -1,4 +1,4 @@
-import {THREE,clamp,lerp,ease,seg,M,box,cyl,ball,grp,mesh,canvasTex,person,reset,at,walk,sit,idle,watchFace} from './lib.js';
+import {flex,THREE,clamp,lerp,ease,seg,M,box,cyl,ball,grp,mesh,canvasTex,person,reset,at,walk,sit,idle,watchFace} from './lib.js';
 import * as S from './sets.js';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
@@ -200,10 +200,18 @@ function s_end(t){const x=curve(t,[[117,6],[135,-18]]),y=Y(x),gold=t>=128;look(g
 const SHOTS=[[0,s_aerial],[3,s_push],[5.6,s_people],[8,s_coffee],[10.2,s_cyclist],[12.2,s_dog],[14.2,s_show],[17,s_banana],[24,s_hoop],[31.5,s_tray],[39,s_steps],[58,s_walkHome],[66,s_drop],[68.5,s_bounce],[72,s_warning],[76,s_used],[95,s_secret],[100.5,s_freeze],[102.5,s_rewind],[108.5,s_safe],[117,s_end]];
 const words=await (await fetch('/out/words.json')).json().catch(()=>[]);
 $('card').textContent='Who would YOU save\nyour rewind for?';
-window.renderFrame=t=>{CAST.forEach(c=>{reset(c);c.g.visible=false;c.expr={}});PROPS.forEach(p=>p.visible=false);dust.forEach(d=>d.visible=false);
+const chunks=[];for(const w of words){const c=chunks.at(-1);if(c&&c[3]===w[3]&&w[0]-c[1]<.3&&c.n<3&&(c[2]+' '+w[2]).length<=16){c[1]=w[1];c[2]+=' '+w[2];c.n++}else{const x=[...w];x.n=1;chunks.push(x)}}
+const JOINTS=['hips','head','armL','armR','legL','legR'];
+const shotAt=t=>{let i=SHOTS.length-1;while(i>0&&t<SHOTS[i][0])i--;return i;};
+function pose(t){CAST.forEach(c=>{reset(c);c.g.visible=false;c.expr={}});PROPS.forEach(p=>p.visible=false);dust.forEach(d=>d.visible=false);
  $('hud').textContent='';$('tint').style.opacity=0;$('fade').style.opacity=0;$('card').style.opacity=0;
- let i=SHOTS.length-1;while(i>0&&t<SHOTS[i][0])i--;SHOTS[i][1](t);
- const w=words.find(w=>t>=w[0]&&t<w[1]);$('cap').textContent=w&&t<133?w[2]:'';
+ SHOTS[shotAt(t)][1](t);}
+window.renderFrame=t=>{
+ /* ease joints over the last 0.16s so poses flow instead of snapping */
+ const past=[];for(const d of[.16,.08])if(t-d>=0&&shotAt(t-d)===shotAt(t)){pose(t-d);past.push(CAST.map(c=>JOINTS.map(j=>[c[j].rotation.x,c[j].rotation.y,c[j].rotation.z])));}
+ pose(t);
+ CAST.forEach((c,n)=>{JOINTS.forEach((j,k)=>{const r=c[j].rotation;['x','y','z'].forEach((ax,q)=>r[ax]=(r[ax]+past.reduce((s,p)=>s+p[n][k][q],0))/(past.length+1))});flex(c)});
+ const w=words.find(w=>t>=w[0]&&t<w[1]),cap=chunks.find(c=>t>=c[0]&&t<c[1]);$('cap').textContent=cap&&t<133?cap[2]:'';
  for(const c of CAST){let e=c.expr;const frozen=t>=100.5&&t<102.5;if(w&&w[3]===c.name&&!frozen)e={...e,mouth:'open',open:.2+.8*Math.abs(Math.sin(t*17))};c.face(e);}
  /* whip blur on fast comedy cuts */
  const whip=[19.3,23.2,24,25.9,31.5,35.2,38].some(c=>Math.abs(t-c)<.07);R.domElement.style.filter=whip?'blur(14px)':'';
