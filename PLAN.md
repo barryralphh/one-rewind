@@ -1,97 +1,56 @@
-# One Rewind: production plan (v2)
+# One More Chance: production plan (from the owner's script)
 
-Replaces the sunset pier version. That ignored the owner's references and is dropped.
-Status: plan only. Nothing below is built or rendered yet.
+135 s, 9:16, 1080x1920, 30 fps, 4050 frames. Blood + Bloodshot on GitHub Actions.
+Looks come from the owner's Roblox screenshots. Every shot is animated; no slideshow.
 
-## Format
-- 9:16, 135 s master, plus a 35-45 s cut.
-- Blood + Bloodshot, 24 fps, rendered on GitHub Actions.
-- Real animation in every shot. Stills are only for design approval.
-
-## Look (from the owner's screenshots)
-- Roblox avatar style: blocky torso and limbs, mitten hands, printed faces (brows, mouth with teeth, tears), chunky layered hair.
-- Bright daylight, saturated colour, glossy floors, soft shadows, blurred background on close-ups.
-- Low and tilted cameras for action; big poses; extras in every location.
-- Text bubbles for commands and reactions, like ":PLACE BANANA".
+**Premise:** everyone can rewind ten seconds once every morning.
 
 ## Characters
-- **Jay**: swoopy orange-brown "bacon" hair, black open jacket, blue printed tee, dark green textured trousers, white sneakers. Big smug grin; ugly-cry face.
-- **Nia**: high auburn ponytail with pink goggles, pink-to-white zip hoodie, black shorts, black socks, pink and black sneakers, green eyes.
-- **Prankster**: purple face, long black hair, yellow top, black shorts.
-- **Lunch lady**: white bun, black glasses, light blue uniform.
-- **Extras**: students in white shirts and ties; players in blue jerseys.
-
-## Locations
-| Set | Reference |
-|---|---|
-| Autumn main street | white houses, red and yellow trees, street lamps, power lines, double yellow line, traffic lights |
-| Suburb corner | grey and pink houses, garage, STOP sign, tall pines, palms, purple road, blue sky |
-| School hallway | white-blue brick arches, lockers, double doors, green notice board, shoe cubbies, glossy floor |
-| Cafeteria | yellow walls, orange tables, lockers, trays, floor queue squares, serving counter |
-| Gym | wood court, hoops, blue and orange bleachers, banners, roof trusses |
-
-## Rewind effect (from the clock screenshots)
-Blue flame aura on the user, two giant roman-numeral clock faces spinning backwards, a ring of light overhead, blue lightning, scene dims and cools. All motion plays in reverse.
+- **Jay**, 15: blue hoodie, messy black hair, dark trousers, blue glowing watch. Confident, impulsive, funny.
+- **Nia**, 10, his sister: pink hoodie, brown ponytail, white trainers, pink glowing watch. Calm, caring.
+- **Max**, 15: black jacket, brown hair. Sarcastic.
+- **Mum**: supporting.
 
 ## Scenes
 
-### 1. The rule (0-10 s), suburb corner
-- Action: Jay rides a red bike toward camera, standing on the pedals, newspaper flying past the lens. Nia jogs alongside.
-- Camera: low, tilted, tracking backwards. Wheels spin, legs pedal, hair bounces.
-- Jay (voice): "Everyone gets one rewind. Ten seconds. Once, in your whole life."
-- Sound: bike chain, birds.
+### 1. The rule, 00:00-00:17 (suburban town, sunny morning)
+- Two-storey houses, shops, school bus, traffic lights. Aerial, fast push to Jay's wrist.
+- Watches pressed; coffee cup returns to a hand; cyclist reverses; dog jumps back into arms; Jay shows off his watch.
+- NARRATOR: "In this town, everybody gets to rewind time once every morning. You get exactly ten seconds. And once you use it, that's it. No second chances."
+- Sound: ticking, rewinds. Playful electronic music.
 
-### 2. Saving it (10-20 s), school gate on main street
-- Action: they walk and talk; Jay flexes and poses; Nia rolls her eyes. Extras pass.
-- Camera: side tracking two-shot, then push in on Nia.
-- Nia: "You've been saving yours since you were six." Jay: "For something big."
+### 2. Jay wastes it, 00:17-00:39 (corridor, court, cafeteria)
+- Banana slip undone; missed shot hits Max, redone and scored; lunch tray caught. Close-ups, whip pans, reactions.
+- NARRATOR: "My brother Jay thought this was the greatest invention in human history. Unfortunately, he was also the worst person to give it to."
+- MAX: "Bro, you literally use that thing for EVERYTHING." JAY: "That's what it's for."
+- Three rewind sounds at different pitches.
 
-### 3. The banana (20-32 s), hallway
-- Action: prankster smirks, bubble ":PLACE BANANA". Jay struts, steps on it, flips in the air with one shoe over his head, crashes. Whole hallway points and laughs.
-- Camera: low wide angle; slow motion at the top of the flip.
-- Jay: "No, no, no, no!"
+### 3. The little sister, 00:39-00:58 (school steps, warm afternoon)
+- Nia watches her glowing watch. Slow dolly, ending on the watch.
+- NARRATOR: "But my little sister Nia was different. She had never used hers. Not once. She said she was saving it for something important."
+- JAY: "You've been saving that thing for three months." NIA: "Because I haven't needed it." JAY: "What are you waiting for? The end of the world?" NIA: "Maybe."
 
-### 4. The wasted rewind (32-44 s), hallway
-- Action: rewind effect. Jay un-falls, lands on his feet, hops over the peel and takes a bow.
-- Jay: "Yes! I got it! I actually got it!"
-- Sound: reverse whoosh, clock ticks.
+### 4. The warning, 00:58-01:16 (sloping street, late afternoon)
+- Jay cycles ahead; Nia drops her red ball and chases it downhill; Jay sees a van. Eyes, wheel, ball. Music cuts.
+- NARRATOR: "Then one afternoon, something happened that neither of us expected." JAY: "NIA! STOP!"
 
-### 5. What have you done (44-58 s), cafeteria queue
-- Action: line shuffles forward with trays. Nia stares; Jay's grin collapses into the crying face. Lunch lady drops something awful on his tray.
-- Nia: "Jay. Was that your rewind?" Jay: "...It was a banana." Nia: "You are unbelievable."
+### 5. No more chances, 01:16-01:35 (same street, darker)
+- Wrist shows REWIND USED; he presses anyway; nothing. He dives off the bike toward her. Slow-motion wide.
+- NARRATOR: "Jay reached for his watch. But then he remembered something." JAY: "NO, NO, NO!"
 
-### 6. Do you still have yours (58-72 s), gym
-- Action: Jay dunks in slow motion while extras cheer. Nia, on the bleachers, looks away and hugs her knees.
-- Jay: "Whatever. You still have yours, right?" Nia: "Come on. We're going home the long way."
+### 6. Nia's secret, 01:35-01:57 (same street)
+- NIA: "I told you I was saving it." Freeze; van, ball, Jay and world reverse ten seconds in one continuous move. She takes his hand; they stay on the pavement; van passes.
+- JAY: "You... you used yours?" NIA: "Yeah." JAY: "But you said you were saving it for something important." NIA: "I was."
+- Silence, then orchestral swell.
 
-### 7. The warning (72-86 s), autumn main street
-- Action: dusk-grey sky, lamps on. Jay steps toward the crossing; Nia yanks his hood before the light changes. A van shoots through.
-- Nia: "Not yet. Wait." Jay: "How did you know?" Nia: "Lucky guess."
+### 7. The ending, 01:57-02:15 (same street, golden sunset)
+- Walking home. Long shadows, slow pullback, fade to black.
+- JAY: "You know you could've used that to win every race at school, right?" NIA: "I know."
+- NARRATOR: "That was the first time I understood why she never used it. She wasn't saving it for something important. She was saving it for someone."
+- END CARD: "Who would YOU save your rewind for?"
 
-### 8. The danger (86-100 s), main street crossing
-- Action: a second truck loses control. Nia's shoe catches in a drain grate. Power pole cracks, sparks, wires swing.
-- Camera: shake, tilted close-ups, cut between truck, shoe and faces.
-- Jay: "Nia! Use your rewind!" Nia: "I can't." Jay: "What do you mean, you can't?"
-
-### 9. The reveal (100-116 s), same place
-- Action: time slows almost to a stop. Flashback in blue: this morning, the truck reaches Jay first; Nia rewinds with the clock effect.
-- Nia: "I already used it. Today." "The first time we crossed here, you didn't make it." Jay: "You used yours... on me?"
-
-### 10. The normal way (116-126 s), crossing
-- Action: no magic. Jay slides in, unties the shoe, hauls her out; both roll onto the kerb as the truck passes.
-- Jay: "Then we do it the normal way."
-
-### 11. After (126-135 s), ice cream shop bench
-- Action: Nia's cone falls. They look at it. Jay gives her his. She leans on his shoulder; camera rises over the street.
-- Nia: "Can't rewind that." Jay: "Good thing I've got two hands." He reveals a second cone.
-- End card: "What would you use yours on?"
-
-## Short cut (about 42 s)
-Scene 1 rule (6 s), 3 banana (10 s), 4 rewind (8 s), 8 danger (8 s), 9 reveal (10 s).
+## Effects
+Ten-second charge ring on the watch; reversed objects, characters and particles; full-world freeze; spinning van wheels; eye, brow, head and mouth animation; warm sunset key light.
 
 ## Build order
-1. Both characters in a neutral pose, side by side with the references. Owner approves.
-2. One 5 s moving test: the banana flip in the hallway. Owner approves.
-3. Remaining sets, then scenes in order, each checked as video.
-4. New voice lines and sound.
-5. Full render on 20 runners and edit.
+1. Town and sets. 2. Jay, Nia, Max rigs. 3. Watch and rewind effects. 4. School comedy. 5. Street emergency. 6. Rewind sequence. 7. Voice and sound. 8. Render, edit, check.
