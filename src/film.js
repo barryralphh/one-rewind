@@ -176,11 +176,11 @@ function s_freeze(t){look('drama',V(XS+13,0,3));story(11,false);watchFace(jay.wa
 function s_rewind(t){look('drama',V(XS+8,0,3));const u=seg(t,102.5,108.5),τ=11-10*u;story(τ,true);watchFace(jay.watch,τ>7.5?'used':'ready',τ>7.5?0:1);
  if(τ>10.2)grab(1);const x=lerp(13.5,4,ease(u));rew(10*(1-u),'#e0409f');sparks(0xff7acb,V(XS+x,1,4),-t,6,90);orbit(lerp(.45,0,u),XS+x,lerp(8,7,u),lerp(23,26,u));}
 /* the new ten seconds: Nia catches Jay at the kerb */
-function s_safe(t){look('late',V(XS+8,0,4));const jx=curve(t,[[108.5,5],[109.6,9.6],[110.4,8.4]]),nx=curve(t,[[108.5,1.8],[109.6,7],[110.4,5.8]]);
+function s_safe(t){look('late',V(XS+8,0,4));const jx=curve(t,[[108.5,5],[109.6,9.6],[110.4,8.4]]),nx=curve(t,[[108.5,1.8],[109.6,7],[110.4,5.0]]);
  watchFace(nia.watch,'used',1);watchFace(jay.watch,'ready',1);show(rideB.g,XS+2.2,Y(2.2),KZ-1.6);rideB.g.rotation.set(0,0,-Math.atan(.11));
  at(jay,XS+jx,Y(jx),KZ,curve(t,[[108.5,PI/2],[109.4,PI/2],[110,0]]));at(nia,XS+nx,Y(nx),KZ,curve(t,[[108.5,PI/2],[109.6,PI/2],[110.4,0]]));
  if(t<110.4){walk(jay,t*9,.5);walk(nia,t*11,.7);}else{idle(jay,t);idle(nia,t,1);}
- const hold=seg(t,109.2,109.6);jay.armR.rotation.set(0,0,-.75*hold);nia.armL.rotation.set(0,0,.95*hold);nia.armR.rotation.x=-1.2;
+ const hold=seg(t,109.2,109.6);jay.armR.rotation.set(0,0,-.28*hold);nia.armL.rotation.set(0,0,.5*hold);nia.armR.rotation.x=-1.2;
  show(red,XS+nx-.7,Y(nx)+1.9,KZ+.9);vanAt(curve(t,[[108.5,-40],[112,44]]));
  F(jay,{eyes:'wide',brow:'worried',mouth:t<110.4?'o':'flat',lx:-.8});F(nia,{mouth:'smile',lx:.6});
  if(t>=113.8)F(jay,{eyes:'open',brow:'worried',mouth:'flat',lx:-.8});if(t>=116)F(nia,{eyes:'happy',mouth:'smile'});
