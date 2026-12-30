@@ -159,10 +159,15 @@ function s_used(t){look('drama',V(XS+10,0,2));const τ=curve(t,[[76,7.6],[86.5,8
  else if(t<88.5){F(jay,{eyes:'wide',brow:'worried',mouth:'open',open:1});nia.g.visible=false;close(jay,6,-.35,38);}
  else if(t<91){F(jay,{eyes:'wide',brow:'angry',mouth:'open',open:1});const x=jay.g.position.x;C(V(x+2,6,20),V(x+1,2.4,4),44);}
  else mv(seg(t,91,95),V(XS+10,5,31),V(XS+12,4,25),V(XS+14,1.8,2),V(XS+14.5,2,3),46,40);}
-function grab(k){nia.g.rotation.y=-PI/2+.55;nia.hips.rotation.x=0;nia.armR.rotation.set(-1.9*k,0,.2);nia.armL.rotation.set(-.9*k,0,.35*k);jay.armL.rotation.x=-2.6;F(nia,{eyes:'open',brow:'angry',mouth:'smile'});}
-function s_secret(t){look('drama',V(XS+13,0,3));const τ=curve(t,[[95,10.6],[97,10.92],[100.5,11]]);story(τ,false);watchFace(jay.watch,'used',1);grab(ease(seg(t,95,96.2)));watchFace(nia.watch,'ready',1);
+/* Nia's hand is placed exactly on Jay's near wrist */
+function grab(k){nia.g.rotation.y=-.75;nia.hips.rotation.x=0;jay.armR.rotation.set(-2.7,0,-.1);scene.updateMatrixWorld(true);
+ const w=jay.armR.localToWorld(V(0,-1.3,0)),sh=nia.armR.localToWorld(V(0,0,0)),L=1.6*nia.scale;
+ nia.armR.rotation.set(-Math.acos(clamp((sh.y-w.y)/L,-.9,1))*k,0,0);scene.updateMatrixWorld(true);
+ const h=nia.armR.localToWorld(V(0,-1.6,0));nia.g.position.x+=(w.x-h.x)*k;nia.g.position.z+=(w.z-h.z)*k;
+ nia.armL.rotation.set(-.3,0,.2);F(nia,{eyes:'open',brow:'angry',mouth:'smile'});scene.updateMatrixWorld(true);return w;}
+function s_secret(t){look('drama',V(XS+13,0,3));const τ=curve(t,[[95,10.6],[97,10.92],[100.5,11]]);story(τ,false);watchFace(jay.watch,'used',1);const wr=grab(ease(seg(t,95,96.2)));watchFace(nia.watch,'ready',1);
  sparks(0xff5fc0,V(XS+14.6,gy(14)+1,6),t*.3,.9,12,.4);
- if(t<97)mv(seg(t,95,97),V(XS+17,4.5,18),V(XS+15,4,15),V(XS+14,2.8,6),V(XS+14,3,6),38);
+ if(t<97)mv(seg(t,95,97),wr.clone().add(V(2,2,15)),wr.clone().add(V(.5,1,10)),wr,wr,36);
  else if(t<99.5){jay.g.visible=false;nia.armR.rotation.set(-.5,0,0);close(nia,7.5,.25,36);}
  else{raise(nia,-1.5);nia.armR.rotation.set(-1.4,0,.7*seg(t,99.5,100.2));wcu(nia,3);if(t>100.2)flash('#ff7ac8',seg(t,100.2,100.5)*.8);}}
 function orbit(a,x,h=7,d=22){C(V(x+Math.sin(a)*d,h,4+Math.cos(a)*d),V(x,2.2,4),46);}
