@@ -1,7 +1,7 @@
 import json,re,sys,subprocess,numpy as np,soundfile as sf
 from kokoro_onnx import Kokoro
 k=Kokoro(sys.argv[1],sys.argv[2]);SR=24000;N=135*SR;rng=np.random.RandomState(3)
-V={'nar':('am_puck',1.0),'jay':('am_michael',1.04),'nia':('af_heart',1.14),'max':('am_adam',1.0)}
+V={'nar':('af_bella',1.0),'jay':('am_michael',1.04),'nia':('af_heart',1.14),'max':('am_adam',1.0)}
 voice=np.zeros(N,np.float32);words=[]
 def say(text,name,speed,pitch):
     a,sr=k.create(text,voice=name,speed=speed/pitch,lang='en-us');assert sr==SR
